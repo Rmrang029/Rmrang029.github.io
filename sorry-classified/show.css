@@ -1,4 +1,4 @@
-/* Sorry, Classified fan site. Plain CSS, no build step.
+/* Sorry, Classified official site. Plain CSS, no build step.
    After editing, bump ?v= on the pages that link this file. */
 :root {
   --paper: #EDE4CF;
@@ -77,6 +77,27 @@ section.s { padding: clamp(44px, 7vw, 84px) 0; }
 .ink .btn:hover { background: var(--coat); color: #fff; border-color: var(--coat); }
 .ink :focus-visible { outline-color: #F2D774; }
 
+/* Clips */
+.clips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 26px; margin-top: 32px; }
+.clips video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 3px solid var(--ink); background: var(--ink); }
+.clips figcaption { margin-top: 10px; }
+.clips figcaption b { font-family: var(--type); }
+
+/* Email sign-up */
+.notify { margin-top: 28px; max-width: 40rem; }
+.notify label { display: block; font-weight: 600; margin-bottom: 8px; }
+.notify .row { display: flex; flex-wrap: wrap; gap: 12px; }
+.notify input[type=email] { flex: 1 1 260px; font: inherit; padding: 12px 14px; border: 2px solid var(--card); border-radius: 0; background: var(--card); color: var(--ink); }
+.notify .btn { font: 600 1rem/1.55 var(--body); cursor: pointer; }
+.notify .terms { margin-top: 14px; color: #D8D0BC; font-size: 1rem; }
+.reply { margin-top: 14px; font-weight: 600; min-height: 1.6em; }
+
+/* Contact */
+.desk { margin: 34px 0; border-top: 3px solid var(--ink); }
+.desk div { display: grid; grid-template-columns: 140px 1fr; gap: 6px 24px; padding: 22px 0; border-bottom: 1px solid var(--ink); }
+.desk dt { font: 700 1.35rem/1.3 var(--type); }
+.desk a { display: inline-block; padding: 6px 0; font-weight: 600; }
+
 /* Staff */
 .staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 26px; margin-top: 36px; }
 .staff li { background: var(--card); border: 1px solid var(--ink); display: grid; grid-template-columns: clamp(104px, 28vw, 170px) 1fr; }
@@ -112,7 +133,11 @@ footer li a { display: inline-block; padding: 8px 0; }
 @media (max-width: 760px) {
   .two { grid-template-columns: 1fr; }
   .pics { grid-template-columns: 1fr; }
-  .lineup { justify-content: flex-start; gap: 14px; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
+  .lineup { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 0; }
+  .lineup img { width: 100%; height: 42vw; object-fit: contain; object-position: bottom; border-bottom: 3px solid var(--ink); margin-bottom: 0; }
+  .lineup img:nth-child(n+5) { border-bottom: 0; }
+  .clips { grid-template-columns: 1fr; }
+  .desk div { grid-template-columns: 1fr; }
   .eps li { grid-template-columns: 60px 1fr; gap: 6px 14px; }
   .eps .no { font-size: 1.4rem; }
   .hero { background-size: 900px; }

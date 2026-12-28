@@ -9,7 +9,7 @@ Built to the visual system defined in *Author Brand Guide v1.0* (one folder up).
 website/
 ├── index.html              Landing page — two doors: books, or Sorry, Classified
 ├── author.html             Author home — hero, series grid, about, newsletter
-├── sorry-classified/       Sorry, Classified fan site (own stylesheet: show.css)
+├── sorry-classified/       Sorry, Classified official site (own stylesheet: show.css)
 ├── books.html              All series listed
 ├── about.html              Full bio + brand pillars
 ├── newsletter.html         Newsletter signup page

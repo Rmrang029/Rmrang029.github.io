@@ -272,11 +272,31 @@
           e.preventDefault();
           var btn = form.querySelector('button[type="submit"]');
           if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
-          fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
-            .then(function() { showSuccess(form); })
-            .catch(function() { showSuccess(form); });
+          showError(form, '');
+          fetch(form.action, { method: 'POST', body: new FormData(form) })
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+              if (d && d.success) { showSuccess(form); return; }
+              var bad = d && d.errors && d.errors.fields && d.errors.fields.email;
+              fail(form, btn, bad ? 'Please check the email address and try again.' : 'That didn\u2019t go through, so you are not on the list yet. Please try again in a minute.');
+            })
+            .catch(function() { fail(form, btn, 'That didn\u2019t go through, so you are not on the list yet. Please try again in a minute.'); });
         });
       });
+      function fail(form, btn, text) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Subscribe'; }
+        showError(form, text);
+      }
+      function showError(form, text) {
+        var box = form.parentNode.querySelector('.js-newsletter-error');
+        if (!box) {
+          box = document.createElement('p');
+          box.className = 'newsletter__note js-newsletter-error';
+          box.setAttribute('role', 'alert');
+          form.parentNode.insertBefore(box, form.nextSibling);
+        }
+        box.textContent = text;
+      }
       function showSuccess(form) {
         var success = form.parentNode.querySelector('.js-newsletter-success');
         form.hidden = true;
