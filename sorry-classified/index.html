@@ -131,7 +131,7 @@
         const d = await r.json();
         if (!d.success) throw 0;
         form.hidden = true;
-        reply.textContent = 'One more step. Check your email and press the link in the message from Collin Vaness to confirm. Look in junk mail if it isn\u2019t there.';
+        reply.textContent = 'One more step. Look for a message from collinvaness titled \u201cConfirmation email\u201d and press the button in it. Until you do, you\u2019re not on the list. If it isn\u2019t there, check your junk mail.';
       } catch {
         btn.disabled = false;
         reply.textContent = 'That didn\u2019t go through, so you are not on the list yet. Please try again in a minute.';
