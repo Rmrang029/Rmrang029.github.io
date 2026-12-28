@@ -92,6 +92,32 @@ section.s { padding: clamp(44px, 7vw, 84px) 0; }
 .notify .terms { margin-top: 14px; color: #D8D0BC; font-size: 1rem; }
 .reply { margin-top: 14px; font-weight: 600; min-height: 1.6em; }
 
+/* Access to Information desk */
+[hidden] { display: none !important; }
+.ask { margin-top: 28px; max-width: 44rem; }
+.ask label { display: block; font-weight: 600; margin-bottom: 8px; }
+.ask textarea { display: block; width: 100%; font: 1.2rem/1.45 var(--type); padding: 14px 16px; border: 2px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink); resize: vertical; margin-bottom: 14px; }
+button.btn { font: 600 1rem/1.55 var(--body); cursor: pointer; border-radius: 0; }
+.asknote { margin-top: 12px; font-weight: 600; min-height: 1.6em; max-width: 44rem; }
+.try { margin-top: 6px; }
+.try button { font: inherit; color: inherit; background: none; border: 0; padding: 8px 0; margin-right: 14px; text-decoration: underline; cursor: pointer; }
+.askprivacy { margin-top: 14px; color: var(--soft); }
+.letter { background: var(--card); border: 1px solid var(--ink); box-shadow: 7px 7px 0 var(--ink); padding: clamp(20px, 5vw, 52px) clamp(20px, 5vw, 52px) 0; max-width: 780px; overflow: hidden; scroll-margin-top: 20px; }
+.letter:focus { outline: none; }
+.letter header { border-bottom: 2px solid var(--ink); padding-bottom: 14px; color: var(--soft); }
+.letter .org { font: 700 1.2rem/1.3 var(--type); color: var(--ink); }
+.letter .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; margin: 18px 0 22px; font-family: var(--type); }
+.letter .stamp { border: 3px solid var(--red); color: var(--red); font-weight: 700; text-transform: uppercase; padding: 8px 14px 5px; transform: rotate(-4deg); }
+.letter .small { color: var(--soft); }
+.letter .asked { font: 700 1.3rem/1.45 var(--type); margin: 4px 0 18px; overflow-wrap: anywhere; }
+.letter .record { font: 400 clamp(1.15rem, 2.6vw, 1.4rem)/1.6 var(--type); margin: 18px 0; }
+.letter .x { padding: 0; }
+.letter mark { background: #F2D774; color: inherit; }
+.letter .sign { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-top: 10px; }
+.letter .sign > div { align-self: center; padding-bottom: 24px; }
+.letter .say { font: 700 1.12rem/1.4 var(--type); margin-bottom: 6px; }
+.letter .sign img { height: 250px; width: auto; margin-bottom: -40px; }
+
 /* Contact */
 .desk { margin: 34px 0; border-top: 3px solid var(--ink); }
 .desk div { display: grid; grid-template-columns: 140px 1fr; gap: 6px 24px; padding: 22px 0; border-bottom: 1px solid var(--ink); }
@@ -144,5 +170,8 @@ footer li a { display: inline-block; padding: 8px 0; }
 }
 @media (max-width: 480px) {
   .top nav { gap: 0 15px; font-size: 1rem; }
+  .top nav .yt { display: none; }
+  .letter .sign { gap: 12px; }
+  .letter .sign img { height: 190px; margin-bottom: -30px; }
   .wrap { width: calc(100% - 32px); }
 }
