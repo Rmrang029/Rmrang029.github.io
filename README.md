@@ -7,7 +7,9 @@ Built to the visual system defined in *Author Brand Guide v1.0* (one folder up).
 
 ```
 website/
-├── index.html              Home — hero, six-series grid, about, newsletter
+├── index.html              Landing page — two doors: books, or Sorry, Classified
+├── author.html             Author home — hero, series grid, about, newsletter
+├── sorry-classified/       Sorry, Classified fan site (own stylesheet: show.css)
 ├── books.html              All series listed
 ├── about.html              Full bio + brand pillars
 ├── newsletter.html         Newsletter signup page
@@ -21,7 +23,8 @@ website/
 │   ├── iron-revenants.html
 │   ├── silent-threshold.html
 │   └── nothing-to-declare.html
-├── css/styles.css          Single stylesheet — design tokens + components
+├── css/styles.css          Author site stylesheet — design tokens + components
+├── css/gateway.css         Landing page stylesheet
 ├── assets/
 │   ├── wordmark.svg        Primary wordmark
 │   ├── wordmark-light.svg  Wordmark on dark backgrounds
